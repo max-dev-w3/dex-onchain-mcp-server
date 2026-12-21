@@ -1,4 +1,5 @@
 # DEX & On-Chain MCP Server (`dex-onchain-mcp-server`)
+[![M8ven Score](https://m8ven.ai/badge/mcp/max-dev-w3-dex-onchain-mcp-server-3wy7kj?v=b5613f466be4ca677285c3c248ac807b)](https://m8ven.ai/mcp/max-dev-w3-dex-onchain-mcp-server-3wy7kj?s=readme)
 
 Lightweight, zero-API-key **Model Context Protocol (MCP)** server in Python (`MCPServer` + `httpx`) that equips AI agents (`Claude`, `Cursor`, custom LLM agents) with real-time DEX market data, pool liquidity checks, and EVM wallet/gas telemetry.
 
