@@ -3,8 +3,16 @@ from typing import Any
 
 import httpx
 from mcp.server.mcpserver import MCPServer
+from mcp.types import ToolAnnotations
 
 mcp = MCPServer("dex-onchain-mcp")
+
+READ_ONLY_ANNOTATIONS = ToolAnnotations(
+    readOnlyHint=True,
+    destructiveHint=False,
+    idempotentHint=True,
+    openWorldHint=True,
+)
 
 DEXSCREENER_BASE = "https://api.dexscreener" + ".com"
 DEFAULT_RPC_URL = os.getenv("EVM_RPC_URL", "https://ethereum-rpc.publicnode" + ".com")
@@ -35,7 +43,7 @@ def _format_pair(pair: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ_ONLY_ANNOTATIONS)
 async def search_dex_pairs(query: str, limit: int = 5) -> list[dict[str, Any]]:
     """Search active DEX trading pairs by token symbol, name, or contract address."""
     clean_q = query.strip()
@@ -51,7 +59,8 @@ async def search_dex_pairs(query: str, limit: int = 5) -> list[dict[str, Any]]:
     )
     return [_format_pair(p) for p in sorted_pairs[: max(1, min(limit, 15))]]
 
-@mcp.tool()
+
+@mcp.tool(annotations=READ_ONLY_ANNOTATIONS)
 async def get_token_liquidity(chain_id: str, token_address: str, min_liquidity_usd: float = 1000.0) -> dict[str, Any]:
     """Get top DEX liquidity pools for a token on a specific chain."""
     chain = chain_id.strip().lower()
@@ -77,7 +86,7 @@ async def get_token_liquidity(chain_id: str, token_address: str, min_liquidity_u
     }
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ_ONLY_ANNOTATIONS)
 async def get_wallet_and_gas(wallet_address: str, rpc_url: str = DEFAULT_RPC_URL) -> dict[str, Any]:
     """Fetch native EVM wallet balance and current network gas price via JSON-RPC."""
     addr = wallet_address.strip()
